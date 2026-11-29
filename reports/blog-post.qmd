@@ -379,6 +379,20 @@ This research project, and many others like it, aims to prevent a situation in t
 
 Enough homes have been held under by the waves; we cannot afford for them to be consumed by a different form of water.
 
-## References:
+## References
 
-Claude for making the theme (is this okay or will I get marked down for this)
+Anthropic. (2026). *Claude* (Opus 5.5) \[Large language model\]. <https://claude.ai>
+
+Colorado Avalanche Information Center. (n.d.). *Accident statistics and reporting*. Retrieved November 28, 2026, from <https://avalanche.state.co.us/accidents/statistics-and-reporting>
+
+Mammoth Mountain Ski Area. (2025, December 28). *Mammoth Mountain avalanche incident: December 26, 2025*. <https://www.mammothmountain.com/discover-mammoth/mammoth-blog/operations-update-dec-26>
+
+National Oceanic and Atmospheric Administration. (2026, June 10). *Understanding El Niño & ENSO*. <https://www.noaa.gov/understanding-el-nino>
+
+NOAA Physical Sciences Laboratory. (n.d.). *Niño 3.4 SST index from HadISST1.1* \[Data set\]. Retrieved November 28, 2026, from <https://psl.noaa.gov/data/timeseries/month/DS/Nino34/>
+
+Rayner, N. A., Parker, D. E., Horton, E. B., Folland, C. K., Alexander, L. V., Rowell, D. P., Kent, E. C., & Kaplan, A. (2003). Global analyses of sea surface temperature, sea ice, and night marine air temperature since the late nineteenth century. *Journal of Geophysical Research: Atmospheres, 108*(D14), 4407. <https://doi.org/10.1029/2002JD002670>
+
+Regional Climate Centers. (n.d.). *SC ACIS* \[Data set; daily snowfall for Lee Vining, CA; Aspen 1 SW, CO (USC00050372); and Taos, NM\]. Applied Climate Information System. Retrieved November 28, 2026, from <https://scacis.rcc-acis.org/>
+
+Winchester, S. (2025, March 27). *The mightiest U.S. ski states, in 3 charts*. The Storm Skiing Journal and Podcast. <https://www.stormskiing.com/p/the-mightiest-us-ski-states-in-3>
