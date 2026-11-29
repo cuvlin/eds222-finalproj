@@ -1,3 +1,24 @@
+---
+title: "Held Under: Is El Niño Causing Increased Avalanche Incidents in America?"
+subtitle: "EDS 222: Statistics for Environmental Data Science"
+description: "Do El Niño winters bring more fatal avalanches to the Sierra Nevada and the Rockies? A Poisson GLM analysis of avalanche, ENSO and snowfall data."
+author:
+  - name: Calvin Fu
+    url: https://github.com/cuvlin
+date: 2026-12-11
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta property="og:type" content="article">
+        <meta property="og:title" content="Held Under: Is El Niño Causing Increased Avalanche Incidents in America?">
+        <meta property="og:description" content="Do El Niño winters bring more fatal avalanches to the Sierra Nevada and the Rockies? A Poisson GLM analysis of avalanche, ENSO and snowfall data.">
+        <meta property="og:image" content="https://cuvlin.github.io/eds222-finalproj/output/thumbnail.jpg">
+        <meta property="og:url" content="https://cuvlin.github.io/eds222-finalproj/reports/blog-post.html">
+        <meta name="twitter:card" content="summary_large_image">
+---
+
+
 # Held Under: Is El Niño Causing Increased Avalanche Incidents in America?
 
 Author: [Calvin Fu](https://github.com/cuvlin)
