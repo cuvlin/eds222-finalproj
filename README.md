@@ -12,7 +12,7 @@ The project asks one question:
 
 El Niño winters usually bring more snow to the Sierra Nevada and the Rockies, and this winter is shaping up to be one of the strongest on record. The analysis combines Colorado Avalanche Information Center (CAIC) accident records, Niño 3.4 sea surface temperature (SST) anomalies, and yearly snowfall from weather stations in California, Colorado and New Mexico. It uses **Poisson generalized linear models (GLMs)** to test whether yearly fatal avalanche counts rise with the SST anomaly, after accounting for snowfall, state and skier visits.
 
-The full write-up is a blog post: [Find it here](https://cuvlin.github.io/eds-222-finalproj/reports/blog-post.html)
+The full write-up is a blog post: [Find it here](https://cuvlin.github.io/eds222-finalproj/reports/blog-post.html)
 
 ## Repository structure
 
