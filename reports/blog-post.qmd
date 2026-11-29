@@ -29,7 +29,7 @@ library(patchwork)
 
 # Avalanche Data
 avalanche_data <- read_excel(here("data", "CAIC_Accident_Data_Oct_2025.xlsx")) |> 
-    filter(State %in% c("CA", "CO", "NM"))
+    filter(State %in% c("CA", "CO", "NM")) 
 
 # ENSO Data and add year columns
 nino_data <- read_csv(here("data", "nino34.long.anom.csv")) |> 
@@ -90,14 +90,35 @@ The following *Directed Acyclic Graph* depicts the relationship between all thes
 
 ![](../output/DAG.JPG)
 
+The following interactive plot will allow you to look at the spatial distribution of our avalanche data.
+```{r}
+#| echo: false
+#| code-summary: "Show the code"
+#| warning: false
+# Plot avalanche data on an interactive map
+tmap_mode('view')
+
+avy_sf <- st_as_sf(
+    avalanche_data,
+    coords = c("lon", "lat"),
+    crs = 4326)
+
+tm_shape(avy_sf) +
+    tm_dots(fill = "red") +
+    tm_basemap('Esri.WorldImagery') +
+    tm_title("Spatial Distribution of Avalanche Incidents")
+```
+
 ## Statistical Model Choice:
 
-Because we are trying to discover whether or not the ENSO phase has an effect on the total fatal avalanche incidents, we already know our predictor and response variables. Our response variable, as described above, is fatal incident counts. Our primary predictor is the ENSO phase, which, as we highlighted above, can be categorical or continuous. Our response variable can only take on positive integer values, and therefore, is most aptly described by a Poisson distribution. Because our response is described by a Poisson distribution, we must use a generalized linear model (GLM) in order to handle this non-normal outcome. The GLM allows us to analyze the relationship between the primary predictor and response variables, along with how the accessory variables play into that relationship. For this analysis, we will need to analyze the statistical significance of many of these variables. There are a lot of choices to make with regard to the variables we will include in the final model, and therefore we don't know exactly which ones we will keep just yet. However, we do know that our GLM will follow this pattern: $$
+Because we are trying to discover whether or not the ENSO phase has an effect on the total fatal avalanche incidents, we already know our predictor and response variables. Our response variable, as described above, is fatal incident counts. Our primary predictor is the ENSO phase, which, as we highlighted above, can be categorical or continuous. Our response variable can only take on positive integer values, and therefore, is most aptly described by a Poisson distribution. Because our response is described by a Poisson distribution, we must use a generalized linear model (GLM) in order to handle this non-normal outcome. The GLM allows us to analyze the relationship between the primary predictor and response variables, along with how the accessory variables play into that relationship. For this analysis, we will need to analyze the statistical significance of many of these variables. There are a lot of choices to make with regard to the variables we will include in the final model, and therefore we don't know exactly which ones we will keep just yet. However, we do know that our GLM will follow this pattern: 
+$$
 \begin{aligned}
 \text{Fatality Counts} &\sim \text{Poisson}(\lambda) \\
 \log(\lambda) &= \beta_0 + \beta_1 \text{Enso\_Phase} + \beta_2 x_2 + ... + \beta_n x_n
 \end{aligned}
-$$ Each variable will have a corresponding $\beta$ value with it. That $\beta$ value is what will tell us the relationship between that variable and the overall model. Additionally, each beta value will come with a p-value to tell us if that variable's influence on the model is statistically significant.
+$$ 
+Each variable will have a corresponding $\beta$ value with it. That $\beta$ value is what will tell us the relationship between that variable and the overall model. Additionally, each beta value will come with a p-value to tell us if that variable's influence on the model is statistically significant.
 
 ## Analysis
 
@@ -365,7 +386,7 @@ It is clear that our model did not perform as well as we would have liked. Howev
 
 There are a few limitations to our model that inhibited its performance. The overarching idea, however, is simply a lack of data. Our final dataset only had 67 points of data. With four variables (including dummies) and some NA values, we are only left with 57 degrees of freedom. While this may be enough normally, our data has a lot of noise in it, so these few degrees of freedom leave very little room for each predictor to explain the response.
 
-The reason for this noise is the sourcing of the data. The avalanche data only came from one source, and that source got all of its data from reports. Thousands of avalanche incidents happen per year without being reported. The meteorological data for each state was simply from a single chosen weather station. This left us with lots of holes in yearly snowfall data. Frequently, when storms get very strong and there is major snowfall, sensing equipment fails, and we are left in the dark. A more accurate representation of yearly snowfall from each state would be if we harmonized data from several weather stations. This was attempted by me, but it turned out to be extremely difficult. Finally, I was disappointed with the lack of skier data for each state. It was very difficult for me to determine how to include visitor frequency data into the model. I wasn't surprised when, in the analysis, I ended up removing it due to it not being very useful.
+The reason for this noise is the sourcing of the data. The avalanche data only came from one source, and that source got all of its data from reports. Thousands of avalanche incidents happen per year without being reported. If we take a look at the interactive map in the "Data" section, it is very clear that there is significantly more reports in Colorado, where access to reporting methods, and knowledge of how to do so, is far more commonplace. The meteorological data for each state was simply from a single chosen weather station. This left us with lots of holes in yearly snowfall data. Frequently, when storms get very strong and there is major snowfall, sensing equipment fails, and we are left in the dark. A more accurate representation of yearly snowfall from each state would be if we harmonized data from several weather stations. This was attempted by me, but it turned out to be extremely difficult. Finally, I was disappointed with the lack of skier data for each state. It was very difficult for me to determine how to include visitor frequency data into the model. I wasn't surprised when, in the analysis, I ended up removing it due to it not being very useful.
 
 Overall, the accuracy of this model could be improved by a multifaceted approach to retrieving data.
 
