@@ -187,7 +187,12 @@ window.Quarto = {
 <p>The mountains are one of the most volatile environments people take leisure in. Being inside of a ski resort gives people a false sense of security from snowstorms– especially avalanches. Last year, two days before I went skiing in Mammoth, a renowned ski patroller died while in bounds. <a href="https://www.mammothmountain.com/discover-mammoth/mammoth-blog/operations-update-dec-26">Incident Report</a>. This was very crazy because it was a notoriously slow year for snow– a strong La Niña. As we swing into a winter dominated by one of the strongest El Niño phases of the modern day, I can’t help but be concerned about the risk of avalanche danger due to increased avalanches <a href="https://www.noaa.gov/understanding-el-nino">(NOAA 2026)</a>. Thousands, maybe even millions, of people who have this false sense of security are at extreme risk, and it is very important that this information is very clearly expressed.</p>
 <p>The El Niño Southern Oscillation (ENSO) is a recurring climate pattern that occurs in the equatorial Pacific and has huge effects on global weather patterns. ENSO begins when the easterly trade winds in the equatorial Pacific start to slow down, or in some extreme cases, begin to reverse. This causes large amounts of warm pooled water to creep its way to the eastern Pacific. Along with changing the density structure and food web, this warm water fuels more violent, frequent storms that make their way from the west coast all the way to Colorado.</p>
 <p>The pattern described above is called an El Niño phase, and is typically associated with significantly wetter conditions in the Sierras, Rockies, and nearby mountain ranges. When the easterly trade winds strengthen and an opposing pattern appears, we call that a La Niña phase. There is a third phase, called the intermittent phase, that is a medium between the two– normal conditions in the equatorial Pacific. However, an intermittent phase can tend to lean towards an El Niño or La Niña phase; it all depends on the sea surface temperature (SST) in the El Niño 3.4 region.</p>
-<p>!<a href="../output/enso.JPG">ENSO Storm Track</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../output/enso.JPG" class="img-fluid figure-img"></p>
+<figcaption>ENSO Storm Track</figcaption>
+</figure>
+</div>
 <p>El Niño and La Niña phases are determined based on the sea surface temperature <strong>anomaly</strong> in the El Niño 3.4 region. This region lies about halfway across the equator in the Pacific. The sea surface temperature anomaly is the difference between the measured SST and its long-term averaged SST during that time of year. An El Niño phase is called when the SST anomaly in the Niño 3.4 region has been greater than 0.5 °C for more than three months. Inversely, a La Niña phase is called when the SST anomaly in the Niño 3.4 region is -0.5 °C or lower for more than three months. Intermittent phases may have positive or negative anomalies for years at a time, and still be labeled as an intermittent phase.</p>
 </section>
 <section id="question" class="level2">
@@ -267,7 +272,12 @@ window.Quarto = {
 <li><strong>Visit Frequency:</strong> This is another categorical predictor. The three states are each classified as either high or low visitor frequency. This variable was chosen because a region with more visitors is bound to have more avalanche incidents simply due to chance. In order to remove this noise, visit frequency was included as a variable.</li>
 </ul>
 <p>The following <em>Directed Acyclic Graph</em> depicts the relationship between all these variables:</p>
-<p>!<a href="../output/DAG.JPG">diagram</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../output/DAG.JPG" class="img-fluid figure-img"></p>
+<figcaption>diagram</figcaption>
+</figure>
+</div>
 </section>
 <section id="statistical-model-choice" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-model-choice">Statistical Model Choice:</h2>
@@ -1330,7 +1340,7 @@ Model 2: fatality_count ~ avg_sst_anm + state * total_snow
 <span id="cb31-57"><a href="#cb31-57" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-58"><a href="#cb31-58" aria-hidden="true" tabindex="-1"></a>The pattern described above is called an El Niño phase, and is typically associated with significantly wetter conditions in the Sierras, Rockies, and nearby mountain ranges. When the easterly trade winds strengthen and an opposing pattern appears, we call that a La Niña phase. There is a third phase, called the intermittent phase, that is a medium between the two– normal conditions in the equatorial Pacific. However, an intermittent phase can tend to lean towards an El Niño or La Niña phase; it all depends on the sea surface temperature (SST) in the El Niño 3.4 region.</span>
 <span id="cb31-59"><a href="#cb31-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-60"><a href="#cb31-60" aria-hidden="true" tabindex="-1"></a><span class="sc">\!</span><span class="co">[</span><span class="ot">ENSO Storm Track</span><span class="co">](../output/enso.JPG)</span></span>
+<span id="cb31-60"><a href="#cb31-60" aria-hidden="true" tabindex="-1"></a><span class="al">![ENSO Storm Track](../output/enso.JPG)</span></span>
 <span id="cb31-61"><a href="#cb31-61" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-62"><a href="#cb31-62" aria-hidden="true" tabindex="-1"></a>El Niño and La Niña phases are determined based on the sea surface temperature **anomaly** in the El Niño 3.4 region. This region lies about halfway across the equator in the Pacific. The sea surface temperature anomaly is the difference between the measured SST and its long-term averaged SST during that time of year. An El Niño phase is called when the SST anomaly in the Niño 3.4 region has been greater than 0.5 °C for more than three months. Inversely, a La Niña phase is called when the SST anomaly in the Niño 3.4 region is -0.5 °C or lower for more than three months. Intermittent phases may have positive or negative anomalies for years at a time, and still be labeled as an intermittent phase.</span>
 <span id="cb31-63"><a href="#cb31-63" aria-hidden="true" tabindex="-1"></a></span>
@@ -1363,7 +1373,7 @@ Model 2: fatality_count ~ avg_sst_anm + state * total_snow
 <span id="cb31-90"><a href="#cb31-90" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-91"><a href="#cb31-91" aria-hidden="true" tabindex="-1"></a>The following *Directed Acyclic Graph* depicts the relationship between all these variables:</span>
 <span id="cb31-92"><a href="#cb31-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-93"><a href="#cb31-93" aria-hidden="true" tabindex="-1"></a><span class="sc">\!</span><span class="co">[</span><span class="ot">diagram</span><span class="co">](../output/DAG.JPG)</span></span>
+<span id="cb31-93"><a href="#cb31-93" aria-hidden="true" tabindex="-1"></a><span class="al">![diagram](../output/DAG.JPG)</span></span>
 <span id="cb31-94"><a href="#cb31-94" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-95"><a href="#cb31-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistical Model Choice:</span></span>
 <span id="cb31-96"><a href="#cb31-96" aria-hidden="true" tabindex="-1"></a></span>

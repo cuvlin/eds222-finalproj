@@ -55,7 +55,7 @@ The El Niño Southern Oscillation (ENSO) is a recurring climate pattern that occ
 
 The pattern described above is called an El Niño phase, and is typically associated with significantly wetter conditions in the Sierras, Rockies, and nearby mountain ranges. When the easterly trade winds strengthen and an opposing pattern appears, we call that a La Niña phase. There is a third phase, called the intermittent phase, that is a medium between the two– normal conditions in the equatorial Pacific. However, an intermittent phase can tend to lean towards an El Niño or La Niña phase; it all depends on the sea surface temperature (SST) in the El Niño 3.4 region.
 
-\![ENSO Storm Track](../output/enso.JPG)
+![ENSO Storm Track](../output/enso.JPG)
 
 El Niño and La Niña phases are determined based on the sea surface temperature **anomaly** in the El Niño 3.4 region. This region lies about halfway across the equator in the Pacific. The sea surface temperature anomaly is the difference between the measured SST and its long-term averaged SST during that time of year. An El Niño phase is called when the SST anomaly in the Niño 3.4 region has been greater than 0.5 °C for more than three months. Inversely, a La Niña phase is called when the SST anomaly in the Niño 3.4 region is -0.5 °C or lower for more than three months. Intermittent phases may have positive or negative anomalies for years at a time, and still be labeled as an intermittent phase.
 
@@ -88,7 +88,7 @@ Information on all the variables:
 
 The following *Directed Acyclic Graph* depicts the relationship between all these variables:
 
-\![diagram](../output/DAG.JPG)
+![](../output/DAG.JPG)
 
 ## Statistical Model Choice:
 
