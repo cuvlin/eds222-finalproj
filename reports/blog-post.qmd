@@ -18,15 +18,6 @@ format:
         <meta name="twitter:card" content="summary_large_image">
 ---
 
-
-# Held Under: Is El Niño Causing Increased Avalanche Incidents in America?
-
-Author: [Calvin Fu](https://github.com/cuvlin)
-
-Date: December 11, 2026
-
-Course: EDS 222: Statistics for Environmental Data Science
-
 Data and Package Loading:
 
 ```{r}

@@ -3,6 +3,9 @@ project:
   execute-dir: project
   render:
     - reports/blog-post.qmd
+  resources:
+    - output/thumbnail.jpg
+
 format:
   html:
     theme: [cosmo, mountain.scss]
