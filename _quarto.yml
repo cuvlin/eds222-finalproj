@@ -3,3 +3,16 @@ project:
   execute-dir: project
   render:
     - reports/blog-post.qmd
+format:
+  html:
+    theme: [cosmo, mountain.scss]
+    title-block-banner: true
+    toc: true
+    toc-location: right
+    code-fold: true
+    code-tools: true
+    fig-align: center
+    fig-width: 8
+    fig-height: 5
+    fig-dpi: 150
+    smooth-scroll: true

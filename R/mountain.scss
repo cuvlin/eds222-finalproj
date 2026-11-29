@@ -1,0 +1,103 @@
+/*-- scss:defaults --*/
+
+// Fonts
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono&display=swap');
+
+$font-family-sans-serif: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+$headings-font-family:   "Bitter", Georgia, serif;
+$font-family-monospace:  "JetBrains Mono", Menlo, monospace;
+$font-size-root: 18px;
+$line-height-base: 1.65;
+
+// Mountain palette (same as theme_mountain.R)
+$pine:     #2F5D50;
+$aspen:    #D08C2E;
+$lake:     #4A6FA5;
+$granite:  #4B4F54;
+$snow:     #F7F7F4;
+$ridge:    #DADDD8;
+
+$primary:   $pine;
+$secondary: $lake;
+$body-bg:   $snow;
+$body-color: $granite;
+$headings-color: $pine;
+$link-color: $lake;
+$link-hover-color: $aspen;
+
+$code-bg: #ECEEEA;
+$code-color: #8A4F12;
+$table-border-color: $ridge;
+
+$toc-active-border: $aspen;
+$navbar-bg: $pine;
+$footer-bg: $snow;
+
+$callout-color-note:      $lake;
+$callout-color-tip:       $pine;
+$callout-color-important: $aspen;
+$callout-color-warning:   $aspen;
+$callout-color-caution:   #A64B2A;
+
+/*-- scss:rules --*/
+
+// Title banner with a mountain ridge along the bottom
+.quarto-title-banner {
+  position: relative;
+  background: linear-gradient(180deg, $pine 0%, #3E6E62 100%);
+  padding-bottom: 5rem;
+  margin-bottom: 1rem;
+
+  .title { color: $snow; font-weight: 700; }
+  .subtitle, .description { color: rgba($snow, 0.85); }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 70px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V70l120-30 100 35 120-55 120 45 100-30 140 45 120-55 140 45 120-25 120 30v45z' fill='%23DADDD8' fill-opacity='0.55'/%3E%3Cpath d='M0 120V95l150-25 110 20 140-35 120 37 130-24 130 30 120-36 140 30 160-20v48z' fill='%23F7F7F4'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+  }
+}
+
+// Author / date block
+.quarto-title-meta-heading { color: $pine; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+
+// Headings
+h2 {
+  border-bottom: 2px solid $ridge;
+  padding-bottom: .3rem;
+  margin-top: 2.5rem;
+}
+h3 { color: $lake; }
+
+// Figures blend into the page (ggplot background is also #F7F7F4)
+.figure img, .quarto-figure img {
+  border-radius: 8px;
+}
+.figure-caption, figcaption { color: rgba($granite, .8); font-style: italic; }
+
+// Code blocks
+div.sourceCode {
+  background: $code-bg;
+  border: none;
+  border-left: 4px solid $pine;
+  border-radius: 6px;
+}
+
+// Tables
+table {
+  thead th { color: $pine; border-bottom: 2px solid $pine !important; }
+  tbody tr:hover { background: rgba($aspen, .08); }
+}
+
+// Blockquotes
+blockquote {
+  border-left: 4px solid $aspen;
+  color: $granite;
+  font-style: italic;
+}
+
+// Links: subtle underline
+a { text-decoration-color: rgba($lake, .35); text-underline-offset: 3px; }
+a:hover { text-decoration-color: $aspen; }

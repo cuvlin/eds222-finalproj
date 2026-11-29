@@ -51,20 +51,19 @@ nm_snow <- read_csv(here("eds-222-finalproj/", "data", "nm_snowfall_data.csv")) 
 
 The mountains are one of the most volatile environments people take leisure in. Being inside of a ski resort gives people a false sense of security from snowstorms-- especially avalanches. Last year, two days before I went skiing in Mammoth, a renowned ski patroller died while in bounds. [Incident Report](https://www.mammothmountain.com/discover-mammoth/mammoth-blog/operations-update-dec-26). This was very crazy because it was a notoriously slow year for snow-- a strong La Niña. As we swing into a winter dominated by one of the strongest El Niño phases of the modern day, I can't help but be concerned about the risk of avalanche danger due to increased avalanches [(NOAA 2026)](https://www.noaa.gov/understanding-el-nino). Thousands, maybe even millions, of people who have this false sense of security are at extreme risk, and it is very important that this information is very clearly expressed.
 
-The El Niño Southern Oscillation (ENSO) is a recurring climate pattern that occurs in the equatorial Pacific and has huge effects on global weather patterns. ENSO begins when the easterly trade winds in the equatorial Pacific start to slow down, or in some extreme cases, begin to reverse. This causes large amounts of warm pooled water to creep its way to the eastern Pacific. Along with changing the density structure and food web, this warm water fuels more violent, frequent storms that make their way form the west coast all the way to Colorado.
+The El Niño Southern Oscillation (ENSO) is a recurring climate pattern that occurs in the equatorial Pacific and has huge effects on global weather patterns. ENSO begins when the easterly trade winds in the equatorial Pacific start to slow down, or in some extreme cases, begin to reverse. This causes large amounts of warm pooled water to creep its way to the eastern Pacific. Along with changing the density structure and food web, this warm water fuels more violent, frequent storms that make their way from the west coast all the way to Colorado.
 
-The pattern described above is called an El Niño phase, and is typically associated with significantly wetter conditions in the Sierras, Rockies, and nearby mountain ranges. When the easterly trade winds strengthen, and an opposing pattern appears, we call that a La Nina phase. There is a third phase, called the intermittent phase, that is a medium between the two– normal conditions in the equatorial pacific. However, an intermittent phase can tend to lean towards and El Nino or La Nina phase, it all depends on the sea surface temperature (sst) in the El Nino 3.4 region.
+The pattern described above is called an El Niño phase, and is typically associated with significantly wetter conditions in the Sierras, Rockies, and nearby mountain ranges. When the easterly trade winds strengthen and an opposing pattern appears, we call that a La Niña phase. There is a third phase, called the intermittent phase, that is a medium between the two– normal conditions in the equatorial Pacific. However, an intermittent phase can tend to lean towards an El Niño or La Niña phase; it all depends on the sea surface temperature (SST) in the El Niño 3.4 region.
 
 \![ENSO Storm Track]('/home/calvinfu/eds222/eds-222-finalproj/output/enso.jpg')
 
-El Nino and La Nina phases are determined based on the sea surface temperature **anomaly** in the El Nino 3.4 region. This region lies about halfway across the euator in the Pacific. The sea surface temperature anomaly is the difference between the measured sst, and its long term averaged sst during that time of year. An El Nino phase is called when the sst anomaly in the Nino 3.4 region has been greater than 0.5 °C for more than three months. Inversely, a La Nina phase is called when the sst anomaly in the Nino 3.4 region is -0.5 °C or lower for more than three months. Intermittent phases may have positive or negative anomalies for years at a time, and still be labeled as an intermittent phase.
-
+El Niño and La Niña phases are determined based on the sea surface temperature **anomaly** in the El Niño 3.4 region. This region lies about halfway across the equator in the Pacific. The sea surface temperature anomaly is the difference between the measured SST and its long-term averaged SST during that time of year. An El Niño phase is called when the SST anomaly in the Niño 3.4 region has been greater than 0.5 °C for more than three months. Inversely, a La Niña phase is called when the SST anomaly in the Niño 3.4 region is -0.5 °C or lower for more than three months. Intermittent phases may have positive or negative anomalies for years at a time, and still be labeled as an intermittent phase.
 
 ## Question:
 
-> ### Is the amount of avalanche-related fatalities in America positively correlated with El Nino cycles of ENSO?
+> ### Is the amount of avalanche-related fatalities in America positively correlated with El Niño cycles of ENSO?
 
-As stated earlier, it is the general consensus that El Niño cycles of ENSO tend to bring more precipitation and snow to the Sierras and the Rockies. However, more snow doesn't always mean that the risk of avalanches is higher. We briefly mentioned the general aspects that influence avalanches, such as snow pack, moisture content, etc. It is extremely hard to get information on snow conditions like that because most of that data is gathered individually or via extremely local agencies. Therefore, to account for other factors in the avalanche process, we have to look at a few other variables that can account for avalanche influences.  
+As stated earlier, it is the general consensus that El Niño cycles of ENSO tend to bring more precipitation and snow to the Sierras and the Rockies. However, more snow doesn't always mean that the risk of avalanches is higher. We briefly mentioned the general aspects that influence avalanches, such as snowpack, moisture content, etc. It is extremely hard to get information on snow conditions like that because most of that data is gathered individually or via extremely local agencies. Therefore, to account for other factors in the avalanche process, we have to look at a few other variables that can account for avalanche influences.  
 
 Distinguishing between different regions is very important, because snow type and visitor frequency can both change how many avalanches occur. A state such as Colorado, which receives far more alpine activity compared to a state like New Mexico, may have more avalanche incidents that are not influenced by ENSO, which has a chance of throwing off our statistical model. Additionally, snow type and total snowfall vary from state to state, even from the same storms, so it is very important to account for that.
 
@@ -93,11 +92,16 @@ The following *Directed Acyclic Graph* depicts the relationship between all thes
 
 ## Statistical Model Choice:
 
-Generalized linear model using a Poisson distribution: our response variable is the fatal accident count, so it is an integer from 0 +n as n -\> inf
+Because we are trying to discover whether or not the ENSO phase has an effect on the total fatal avalanche incidents, we already know our predictor and response variables. Our response variable, as described above, is fatal incident counts. Our primary predictor is the ENSO phase, which, as we highlighted above, can be categorical or continuous. Our response variable can only take on positive integer values, and therefore, is most aptly described by a Poisson distribution. Because our response is described by a Poisson distribution, we must use a generalized linear model (GLM) in order to handle this non-normal outcome. The GLM allows us to analyze the relationship between the primary predictor and response variables, along with how the accessory variables play into that relationship. For this analysis, we will need to analyze the statistical significance of many of these variables. There are a lot of choices to make with regard to the variables we will include in the final model, and therefore we don't know exactly which ones we will keep just yet. However, we do know that our GLM will follow this pattern: $$
+\begin{aligned}
+\text{Fatality Counts} &\sim \text{Poisson}(\lambda) \\
+\log(\lambda) &= \beta_0 + \beta_1 \text{Enso\_Phase} + \beta_2 x_2 + ... + \beta_n x_n
+\end{aligned}
+$$ Each variable will have a corresponding $\beta$ value with it. That $\beta$ value is what will tell us the relationship between that variable and the overall model. Additionally, each beta value will come with a p-value to tell us if that variable's influence on the model is statistically significant.
 
 ## Analysis
 
-For this analysis, it's very important that all this data is combined into one dataset. For ease of plotting and performing the generalized linear model, it is important the data is consolidated. The following is an example diagram showing how each row of the final DataFrame should look:
+For this analysis, it's very important that all this data is combined into one dataset. For ease of plotting and performing the generalized linear model, it is important that the data is consolidated. The following is an example diagram showing how each row of the final DataFrame should look:
 
 | year | state | fatality_count | avg_sst_anom | phase  | total_snow | visitors |
 |------|-------|----------------|--------------|--------|------------|----------|
@@ -149,7 +153,7 @@ avy_enso <- inner_join(year_av, year_enso, by = 'year') |>
 head(avy_enso, 1)
 ```
 
-As you can see, the final DataFrame output we have follows the pattern highlighted above. This means we can perform the generalized linear model that we discussed in the "Statistical Model Choice" section. Before we do that, however, it's important we visualize the raw data relationships between the predictor and response variables individually so we can understand the data better.
+As you can see, the final DataFrame output we have follows the pattern highlighted above. This means we can perform the generalized linear model that we discussed in the "Statistical Model Choice" section. Before we do that, however, it's important that we visualize the raw data relationships between the predictor and response variables individually so we can understand the data better.
 
 ```{r}
 #| code-fold: true
@@ -171,9 +175,9 @@ avy_enso |> ggplot(
     )
 ```
 
-Each point represents one year for each state. The same year is likely repeated three times, but for each state. From this visualization, it is hard to determine any significant relationship between the data points. There seems to be a relatively weak positive trend in the data, meaning that there **may** be an increase in avalanche fatalities as the yearly snow total increases. However, there is an interesting pattern in the three data points that are at the 8 fatality counts. For each of the phases there is one year that had 8 fatalities. Additionaly, contrary to popular belief, the 8-fatality year that had the least snow was an El Nino year, and the 8-fatality year that had the most snow was a La Nina year.
+Each point represents one year for each state. The same year is likely repeated three times, but for each state. From this visualization, it is hard to determine any significant relationship between the data points. There seems to be a relatively weak positive trend in the data, meaning that there **may** be an increase in avalanche fatalities as the yearly snow total increases. However, there is an interesting pattern in the three data points that are at the 8 fatality counts. For each of the phases, there is one year that had 8 fatalities. Additionally, contrary to popular belief, the 8-fatality year that had the least snow was an El Niño year, and the 8-fatality year that had the most snow was a La Niña year.
 
-For the next visualization, we are going to color code the relationship with the state each data point, so that we can see if the region has someting to do with the yearly snow total and yearly fatality counts.
+For the next visualization, we are going to color-code the relationship with the state for each data point, so that we can see if the region has something to do with the yearly snow total and yearly fatality counts.
 
 ```{r}
 #| code-fold: true
@@ -195,9 +199,9 @@ avy_enso |> ggplot(
     )
 ```
 
-This visualization shows a much clearer relationship between the variabels. All the points with the most yearly snow (in inches) are in Colorado. Relating this back to the three 8-fatality years that we discussed in the previous section, we have a bit more information to explain the relationship. For the high fatality El Nino year, it was in California and was a high snow year for that state group. However, for the other two points that were in Colorado, it still seems like the La nina year had more snow.
+This visualization shows a much clearer relationship between the variables. All the points with the most yearly snow (in inches) are in Colorado. Relating this back to the three 8-fatality years that we discussed in the previous section, we have a bit more information to explain the relationship. For the high-fatality El Niño year, it was in California and was a high snow year for that state group. However, for the other two points that were in Colorado, it still seems like the La Niña year had more snow.
 
-If we look at the color coding of the data points in the first graph, there is a lot more points that are labeled as "int", meaning they are an intermitten phase of ENSO. However, as mentioned above, intermitten phases of ENSO can lean toards one side of the spectrum. Therefore, I think its a good idea to visualise the relationship between the average sea surface temperature (sst) anomaly in the Nino 3.4 region with the average snowfall per year to see if intermitten years receive more snow depending on how far "leaning" they are.
+If we look at the color coding of the data points in the first graph, there are a lot more points that are labeled as "int", meaning they are an intermittent phase of ENSO. However, as mentioned above, intermittent phases of ENSO can lean towards one side of the spectrum. Therefore, I think it's a good idea to visualize the relationship between the average sea surface temperature (SST) anomaly in the Niño 3.4 region and the average snowfall per year to see if intermittent years receive more snow depending on how far "leaning" they are.
 
 ```{r}
 #| code-fold: true
@@ -234,11 +238,11 @@ p2 <- avy_enso |> ggplot(
 p1 + p2
 ```
 
-Looking at this graph, a relationship becomes very apparent to us. If we were to simply look at the relationship between Nino 3.4 SST Anomaly and the Yearly Snow Total on its own, without accounting for state, we would find it very had to see a relationship. Once we account for the state, the relationship between these two variables becomes much much clearer. This is a great example of Simpson's paradox. Simpson's paradox is a statistical phenomenon where a trend between two variables disappears or reverses when the data is not grouped. This is exacly what we just observed. There is clearly an interaction between state and the relationship between the yearly snow totals. This is likely something we will want to look at when creating our generalized linear models.
+Looking at this graph, a relationship becomes very apparent to us. If we were to simply look at the relationship between Niño 3.4 SST Anomaly and the Yearly Snow Total on its own, without accounting for state, we would find it very hard to see a relationship. Once we account for the state, the relationship between these two variables becomes much, much clearer. This is a great example of Simpson's paradox. Simpson's paradox is a statistical phenomenon where a trend between two variables disappears or reverses when the data is not grouped. This is exactly what we just observed. There is clearly an interaction between state and the relationship between the yearly snow totals. This is likely something we will want to look at when creating our generalized linear models.
 
 #### Generalized Linear Models and ANOVA:
 
-By simply looking at our dataset and the number of variables that we have, it is very clear that we have to be very strategic with the addition of variables into out dataset. Our final, clean dataset has only 67 years of data. This means that the degrees of freedom of our dataset is **extremely** important, and we may have to leave out some of our variables in order to have a more accurate final model.
+By simply looking at our dataset and the number of variables that we have, it is very clear that we have to be very strategic with the addition of variables into our dataset. Our final, clean dataset has only 67 years of data. This means that the degrees of freedom of our dataset are **extremely** important, and we may have to leave out some of our variables in order to have a more accurate final model.
 
 As we just discovered, the state in which the data comes from is extremely important, because it has an interaction with the yearly snow totals and the ENSO phase. Therefore, the variable we have that is least important is the "visitors" data. First, we are going to perform a generalized linear model on the data **without** including the `visitors` variable. Then I am going to repeat the generalized linear model including the `visitors` variable. Then we will interpret the results and determine if we should keep the variable in our final model.
 
@@ -281,7 +285,7 @@ Our ANOVA p-value was 0.1401. This means that, assuming there is no effect of vi
 
 #### Interactive Generalized Model Testing:
 
-In the previous data exploration, we discovered an interaction between the state and yearly snow total variables. In order to determine if we are going to include state as an additive variable, or an interactive variable, we are going to perform another ANOVA test. This time, the two models will be with `state` as an additive variable, and `state` as an interactive variable with `total_snow`.
+In the previous data exploration, we discovered an interaction between the state and yearly snow total variables. In order to determine if we are going to include state as an additive variable or an interactive variable, we are going to perform another ANOVA test. This time, the two models will be with `state` as an additive variable, and `state` as an interactive variable with `total_snow`.
 
 ```{r}
 #| code-fold: true
@@ -318,16 +322,16 @@ $H_0$: The interaction between `state` and `total_snow` does not affect the mode
 
 $H_A$: The interaction between `state` and `total_snow` does affect the model
 
-Our ANOVA test p-value is 0.6742. This is a very very high p-value. Essentially, this means that the interaction between `state`and `total_snow` does **NOT** explain more deviance in the data compared to the additive model. We fail to reject the null hypothesis. Therefore, it is safe to say that for the final model we are not going to include the interaction between `state` and `total_snow`.
+Our ANOVA test p-value is 0.6742. This is a very high p-value. Essentially, this means that the interaction between `state`and `total_snow` does **NOT** explain more deviance in the data compared to the additive model. We fail to reject the null hypothesis. Therefore, it is safe to say that for the final model we are not going to include the interaction between `state` and `total_snow`.
 
 #### Our Final Model:
 
-After both of these ANOVA tests, we have determined what our final model is going to look like. After the first ANOVA test, we decided to eliminate `viistors` as a variable in our model due to an insignificant p-value. In the second ANOVA test, we decided to reject the interaction between `state` and `total_snow`, preferring an additive model. As we stated earlier, the response variable, `fatality_count` approximates a Poisson distribution because it is a count, and can only take positive integer values. The final model looks like this, in statistical notation:
+After both of these ANOVA tests, we have determined what our final model is going to look like. After the first ANOVA test, we decided to eliminate `visitors` as a variable in our model due to an insignificant p-value. In the second ANOVA test, we decided to reject the interaction between `state` and `total_snow`, preferring an additive model. As we stated earlier, the response variable, `fatality_count` approximates a Poisson distribution because it is a count and can only take positive integer values. The final model looks like this, in statistical notation:
 
 $$
 \begin{aligned}
 \text{Fatality Counts} &\sim \text{Poisson}(\lambda) \\
-\log(\lambda) &= \beta_0 + \beta_1 \text{avg_sst_anomaly} + \beta_2 \text{total_snow} + \beta_3 \text{stateCO} + \beta_4 \text{stateNM}
+\log(\lambda) &= \beta_0 + \beta_1 \text{avg\_sst\_anomaly} + \beta_2 \text{total\_snow} + \beta_3 \text{stateCO} + \beta_4 \text{stateNM}
 \end{aligned}
 $$
 
@@ -345,21 +349,15 @@ Significance codes: \*\*\* p \< 0.001
 
 #### Interpretation:
 
-- \$\beta\_0\$ is the log of the reference expected fatality count. This is the expected fatality count for California with all the other variables held at zero. The value of about 0.677 translates to about 4.75 fatalities.
-
-<!-- -->
-
+- $\beta_0$ is the log of the reference expected fatality count. This is the expected fatality count for California with all the other variables held at zero. The value of about 0.677 translates to about 4.75 fatalities.
 - $\beta_1$ is the slope of our generalized linear model. The value for beta 1 in our model is about –0.153. This means that for every 1-degree Celsius increase in temperature anomaly in the El Niño 3.4 region, we expect about 0.7 more fatalities. This follows the same logic as our initial research question and hypothesis. Higher SST anomaly values mean a stronger lean towards an El Niño phase. This value reinforces the idea that stronger El Niño cycles may cause greater avalanche risk.
-
 - $\beta_2$ is the log of the expected change in fatalities based on the yearly snow total. The value is about -0.00006. That means for every increase in snow by 1 inch, we expect about 0.1 more avalanche fatalities.
-
 - $\beta_3$ is the log of the expected difference in avalanche fatalities between California and Colorado. The value of 0.365 means that the expected fatality count in Colorado is about 2.12 fatalities higher than California.
-
 - $\beta_4$ is the log of the expected difference in avalanche fatalities between California and New Mexico. The value of -0.701 means that the expected fatality count in New Mexico is about 0.2 fatalities lower than California.
 
 #### Let's Talk About The Model:
 
-Although these results look promising for our research question, one glance at the p-values for all these coefficients puts into question the validity of this model. All of the p-values (besides $\beta_0$) are \> 0.15. This means that they are **very insignificant**. Most of the relationships that we see in the model can be partially attributed by random chance. The $\beta_2$ value even had a p-value of 0.89. This means that this relationship is frequently observed due to random chance.
+Although these results look promising for our research question, one glance at the p-values for all these coefficients puts into question the validity of this model. All of the p-values (besides $\beta_0$) are \> 0.15. This means that they are **very insignificant**. Most of the relationships that we see in the model can be partially attributed to random chance. The $\beta_2$ value even had a p-value of 0.89. This means that this relationship is frequently observed due to random chance.
 
 It is clear that our model did not perform as well as we would have liked. However, this is definitely not evidence to reject our initial hypothesis. In fact, the results of my analysis should stand to show that further (and more complex) research should be conducted about this topic. There are several limitations to our methods that introduced sources of error and bias into our final model.
 
@@ -375,7 +373,7 @@ Overall, the accuracy of this model could be improved by a multifaceted approach
 
 The truth is, it was very ambitious for me to model something as complex as ENSO for this project– however, it's this complexity that keeps me wanting to do more research about it. People for generations have spent their entire careers researching ENSO and its implications– and we still have yet to understand how it works. Many of the conclusions we draw from ENSO have to do with very complex weather models that are significantly more powerful than my 2023 MacBook Pro.
 
-ENSO is an infinitely complex and very dynamic cycle that, as of late, has been really drawing attention to its combined effects with climate change. Warm water, extremely large swells, and record-breaking tides have sent all of California's coasts into retreat. These are consequences to a problem we have been unaware of, and unprepared for for decades. Now that millions of people are experiencing the wrath of El Niño, it begs the question... **what's next?**
+ENSO is an infinitely complex and very dynamic cycle that, as of late, has been really drawing attention to its combined effects with climate change. Warm water, extremely large swells, and record-breaking tides have sent all of California's coasts into retreat. These are consequences of a problem we have been unaware of, and unprepared for, for decades. Now that millions of people are experiencing the wrath of El Niño, it begs the question... **what's next?**
 
 This research project, and many others like it, aims to prevent a situation in the mountains akin to what we've been seeing on the coast. It is clear that further research is required to further understand the relationship between ENSO and avalanche-related incidents.
 
