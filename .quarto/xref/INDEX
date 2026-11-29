@@ -1,5 +1,8 @@
 {
   "analysis.qmd": {
     "analysis.html": "d675e01d"
+  },
+  "reports/blog-post.qmd": {
+    "blog-post.html": "0cb4032b"
   }
 }

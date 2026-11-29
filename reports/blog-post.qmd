@@ -28,24 +28,24 @@ library(patchwork)
 # Read in data, add year column, and do basic cleaning
 
 # Avalanche Data
-avalanche_data <- read_excel(here("eds-222-finalproj", "data", "CAIC_Accident_Data_Oct_2025.xlsx")) |> 
+avalanche_data <- read_excel(here("data", "CAIC_Accident_Data_Oct_2025.xlsx")) |> 
     filter(State %in% c("CA", "CO", "NM"))
 
 # ENSO Data and add year columns
-nino_data <- read_csv(here("eds-222-finalproj", "data", "nino34.long.anom.csv")) |> 
+nino_data <- read_csv(here("data", "nino34.long.anom.csv")) |> 
     mutate(year = year(Date))
 colnames(nino_data) <- c("date", "sst_anomaly", "year")
 
 # Snow Data
-co_snow <- read_csv(here("eds-222-finalproj/", "data", "co_snowfall_data.csv")) |> 
+co_snow <- read_csv(here("data", "co_snowfall_data.csv")) |> 
     mutate(TotalSnowfall = as.numeric(TotalSnowfall)) |> clean_names()
-ca_snow <- read_csv(here("eds-222-finalproj/", "data", "ca_snowfall_data.csv")) |> 
+ca_snow <- read_csv(here("data", "ca_snowfall_data.csv")) |> 
     mutate(TotalSnowfall = as.numeric(TotalSnowfall)) |> clean_names()
-nm_snow <- read_csv(here("eds-222-finalproj/", "data", "nm_snowfall_data.csv")) |> 
+nm_snow <- read_csv(here("data", "nm_snowfall_data.csv")) |> 
     mutate(TotalSnowfall = as.numeric(TotalSnowfall)) |> clean_names()
 ```
 
-![Mount Tom in the Mammoth Lakes Region]('/home/calvinfu/eds222/eds-222-finalproj/output/tom.JPG')
+![Mount Tom in the Mammoth Lakes Region](../output/tom.JPG)
 
 ## Introduction:
 
@@ -55,7 +55,7 @@ The El Niño Southern Oscillation (ENSO) is a recurring climate pattern that occ
 
 The pattern described above is called an El Niño phase, and is typically associated with significantly wetter conditions in the Sierras, Rockies, and nearby mountain ranges. When the easterly trade winds strengthen and an opposing pattern appears, we call that a La Niña phase. There is a third phase, called the intermittent phase, that is a medium between the two– normal conditions in the equatorial Pacific. However, an intermittent phase can tend to lean towards an El Niño or La Niña phase; it all depends on the sea surface temperature (SST) in the El Niño 3.4 region.
 
-\![ENSO Storm Track]('/home/calvinfu/eds222/eds-222-finalproj/output/enso.jpg')
+\![ENSO Storm Track](../output/enso.JPG)
 
 El Niño and La Niña phases are determined based on the sea surface temperature **anomaly** in the El Niño 3.4 region. This region lies about halfway across the equator in the Pacific. The sea surface temperature anomaly is the difference between the measured SST and its long-term averaged SST during that time of year. An El Niño phase is called when the SST anomaly in the Niño 3.4 region has been greater than 0.5 °C for more than three months. Inversely, a La Niña phase is called when the SST anomaly in the Niño 3.4 region is -0.5 °C or lower for more than three months. Intermittent phases may have positive or negative anomalies for years at a time, and still be labeled as an intermittent phase.
 
@@ -88,7 +88,7 @@ Information on all the variables:
 
 The following *Directed Acyclic Graph* depicts the relationship between all these variables:
 
-\![diagram]('/home/calvinfu/eds222/eds-222-finalproj/output/DAG.jpg')
+\![diagram](../output/DAG.JPG)
 
 ## Statistical Model Choice:
 
