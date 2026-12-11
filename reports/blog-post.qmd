@@ -280,7 +280,7 @@ p2 <- avy_enso |> ggplot(
 p1 + p2
 ```
 
-Looking at this graph, a relationship becomes very apparent to us. If we were to simply look at the relationship between Niño 3.4 SST Anomaly and the Yearly Snow Total on its own, without accounting for state, we would find it very hard to see a relationship. Once we account for the state, the relationship between these two variables becomes much, much clearer. This is a great example of Simpson's paradox. Simpson's paradox is a statistical phenomenon where a trend between two variables disappears or reverses when the data is not grouped. This is exactly what we just observed. There is clearly an interaction between state and the relationship between the yearly snow totals. This is likely something we will want to look at when creating our generalized linear models.
+Looking at this graph, a relationship becomes very apparent to us. If we were to simply look at the relationship between Niño 3.4 SST Anomaly and the Yearly Snow Total on its own, without accounting for state, we would find it very hard to see a relationship. Once we account for the state, the relationship between these two variables becomes slightly more evident. It seems as if there may be a weak positive correlation between the two predictors. There is clearly an interaction, albeit a small interaction, between state and the relationship between the yearly snow totals. This is likely something we will want to look at when creating our generalized linear models.
 
 #### Generalized Linear Models and ANOVA:
 
