@@ -105,14 +105,13 @@ Information on all the variables:
 | EL Nino Phase | Predictor | string or float | discrete or continuous | \["nino", "int", "nina"\] or xx.xx °C |
 | Average Snowfall | Predictor | float | continuous | xx.xx inches |
 | State | Predictor | string | string | \["CA", "CO", "NM"\] |
-| Visit Frequency | Predictor | string | discrete | \["high", "low"\] |
+
 
 - **Fatal Avalanche Incidents:** This is our response variable. It is a count of how many incidents occurred in that year. Because it is a count, it is only integers, and it approximates a Poisson distribution.
 - **ENSO Phase:** This is our primary predictor, and it is categorical. For our intents and purposes, we classify each year as either "La Nina", "Intermittent", or "El Nino" based on the Niño 3.4 Sea Surface Temperature Anomaly (SSTA) data. We determine the phase by taking the yearly average SSTA and classifying it based on that. This variable was chosen because it is our main predictor.
   - The ENSO phase can also be expressed in terms of SST anomaly in the Niño 3.4 region. This turns it from a categorical predictor into a continuous predictor, as SST anomaly values can be either negative or positive decimals.
 - **Average Snowfall:** This is our only continuous predictor. It is a yearly average of snowfall for the state that we calculate based on snowfall averages at one weather station per state. Snowfall ebbs and flows just as much as the ENSO phase does. This is an important variable to include because there have been La Niña years that have had lots of snowfall. In our model, this will allow us to get a more accurate reading on the relationship between the ENSO Phase variable and our response. It can be considered a **mediator** variable.
-- **State:** This is a categorical variable. Each state has different weather patterns that occur when the same storms pass over them. We only look at three states: California, Colorado, and New Mexico. These three states were chosen because they fall along the storm track of an El Niño phase, so they tend to receive the same storms.
-- **Visit Frequency:** This is another categorical predictor. The three states are each classified as either high or low visitor frequency. This variable was chosen because a region with more visitors is bound to have more avalanche incidents simply due to chance. In order to remove this noise, visit frequency was included as a variable.
+- **State:** This is a categorical predictor. Each state has different weather patterns that occur when the same storms pass over them. We only look at three states: California, Colorado, and New Mexico. These three states were chosen because they fall along the storm track of an El Niño phase, so they tend to receive the same storms. Additionally, California and Colorado tend to have significantly higher visitor rates compared to New Mexico.
 
 The following *Directed Acyclic Graph* depicts the relationship between all these variables:
 
@@ -140,7 +139,7 @@ tm_shape(avy_sf) +
 
 ## Statistical Model Choice:
 
-Because we are trying to discover whether or not the ENSO phase has an effect on the total fatal avalanche incidents, we already know our predictor and response variables. Our response variable, as described above, is fatal incident counts. Our primary predictor is the ENSO phase, which, as we highlighted above, can be categorical or continuous. Our response variable can only take on positive integer values, and therefore, is most aptly described by a Poisson distribution. Because our response is described by a Poisson distribution, we must use a generalized linear model (GLM) in order to handle this non-normal outcome. The GLM allows us to analyze the relationship between the primary predictor and response variables, along with how the accessory variables play into that relationship. For this analysis, we will need to analyze the statistical significance of many of these variables. There are a lot of choices to make with regard to the variables we will include in the final model, and therefore we don't know exactly which ones we will keep just yet. However, we do know that our GLM will follow this pattern: $$
+Because we are trying to discover whether or not the ENSO phase has an effect on the total fatal avalanche incidents, we already know our predictor and response variables. Our response variable, as described above, is fatal incident counts. Our primary predictor is the ENSO phase, which, as we highlighted above, can be categorical or continuous. Our response variable can only take on positive integer values and therefore is most aptly described by a Poisson distribution. Because our response is described by a Poisson distribution, we must use a generalized linear model (GLM) in order to handle this non-normal outcome. The GLM allows us to analyze the relationship between the primary predictor and response variables, along with how the accessory variables play into that relationship. For this analysis, we will need to analyze the statistical significance of many of these variables. There are a lot of choices to make with regard to the variables we will include in the final model, and therefore we don't know exactly which ones we will keep just yet. However, we do know that our GLM will follow this pattern: $$
 \begin{aligned}
 \text{Fatality Counts} &\sim \text{Poisson}(\lambda) \\
 \log(\lambda) &= \beta_0 + \beta_1 \text{Enso\_Phase} + \beta_2 x_2 + ... + \beta_n x_n
@@ -151,10 +150,10 @@ $$ Each variable will have a corresponding $\beta$ value with it. That $\beta$ v
 
 For this analysis, it's very important that all this data is combined into one dataset. For ease of plotting and performing the generalized linear model, it is important that the data is consolidated. The following is an example diagram showing how each row of the final DataFrame should look:
 
-| year | state | fatality_count | avg_sst_anom | phase  | total_snow | visitors |
-|------|-------|----------------|--------------|--------|------------|----------|
-| 2023 | CA    | 8              | -0.83        | "nino" | 21.0       | high     |
-| ...  | ...   | ...            | ...          | ...    | ...        | ...      |
+| year | state | fatality_count | avg_sst_anom | phase  | total_snow |
+|------|-------|----------------|--------------|--------|------------|
+| 2023 | CA    | 8              | -0.83        | "nino" | 21.0       |
+| ...  | ...   | ...            | ...          | ...    | ...        | 
 
 Heres how we did that:
 
@@ -292,48 +291,11 @@ Looking at this graph, a relationship becomes very apparent to us. If we were to
 
 By simply looking at our dataset and the number of variables that we have, it is very clear that we have to be very strategic with the addition of variables into our dataset. Our final, clean dataset has only 67 years of data. This means that the degrees of freedom of our dataset are **extremely** important, and we may have to leave out some of our variables in order to have a more accurate final model.
 
-As we just discovered, the state in which the data comes from is extremely important, because it has an interaction with the yearly snow totals and the ENSO phase. Therefore, the variable we have that is least important is the "visitors" data. First, we are going to perform a generalized linear model on the data **without** including the `visitors` variable. Then I am going to repeat the generalized linear model including the `visitors` variable. Then we will interpret the results and determine if we should keep the variable in our final model.
-
-```{r}
-#| code-fold: true
-#| code-summary: "Show the code"
-#| warning: false
-# Perform GLM without visitors
-region_glm <- glm(
-    fatality_count ~ avg_sst_anm + total_snow,
-    family = poisson(link = "log"),
-    data = avy_enso
-)
-
-# Perform GLM with visitors
-visitors_glm <- glm(
-    fatality_count ~ avg_sst_anm + total_snow + visitors,
-    family = poisson(link = "log"),
-    data = avy_enso
-)
-
-# Print Coefficients
-print('GLM without visitor data')
-print(summary(region_glm))
-print('GLM with visitor data')
-print(summary(visitors_glm))
-
-# ANOVA Test
-print('ANOVA test results:')
-anova(region_glm, visitors_glm)
-```
-
-Because this is a generalized linear model, the ANOVA test tests deviance and uses the Chi-Square statistic, not the F statistic. The hypotheses for our ANOVA test are:
-
-$H_0$: Visitor rate has no effect on the relationship between yearly fatality count and ENSO cycle
-
-$H_A$: Visitor rate has an effect on the relationship between yearly fatality count and ENSO cycle
-
-Our ANOVA p-value was 0.1401. This means that, assuming there is no effect of visitor rate on the relationship between fatality count and ENSO cycle, we would observe yearly fatality counts this high or greater 12.94% of the time. This is **NOT** a significant p-value, and therefore we fail to reject the null hypothesis. What this means for us, moving forward in the analysis, is that we are going to not include `visitors` in the final model.
+As we just discovered, the state the data comes from is extremely important, because it has an interaction with the yearly snow totals and the ENSO phase. Therefore, we will have to look at how the `state` variable interacts with the model as a whole to see how we are going to include it in our final model.
 
 #### Interactive Generalized Model Testing:
 
-In the previous data exploration, we discovered an interaction between the state and yearly snow total variables. In order to determine if we are going to include state as an additive variable or an interactive variable, we are going to perform another ANOVA test. This time, the two models will be with `state` as an additive variable, and `state` as an interactive variable with `total_snow`.
+In the previous data exploration, we discovered an interaction between the state and yearly snow total variables. In order to determine if we are going to include state as an additive variable or an interactive variable, we are going to perform an ANOVA test. The two models will be with `state` as an additive variable and `state` as an interactive variable with `total_snow`.
 
 ```{r}
 #| code-fold: true
@@ -407,7 +369,7 @@ Significance codes: \*\*\* p \< 0.001
 
 Although these results look promising for our research question, one glance at the p-values for all these coefficients puts into question the validity of this model. All of the p-values (besides $\beta_0$) are \> 0.15. This means that they are **very insignificant**. Most of the relationships that we see in the model can be partially attributed to random chance. The $\beta_2$ value even had a p-value of 0.89. This means that this relationship is frequently observed due to random chance.
 
-It is clear that our model did not perform as well as we would have liked. However, this is definitely not evidence to reject our initial hypothesis. In fact, the results of my analysis should stand to show that further (and more complex) research should be conducted about this topic. There are several limitations to our methods that introduced sources of error and bias into our final model.
+In the beginning, we asked whether or not El Niño phases created conditions that would lead to increased avalanche-related fatalities. We established that more snow does not necessarily mean more avalanches, and that there are several factors that play into unstable snowpack. I believe that our series of insignificant p-values for our coefficients really highlights the inextricable nature of avalanches. It is clear that our model did give us the clear conclusion that we were looking for; however, I do believe that our model is pointing us in the right direction. Our lack of statistical significance does **not** mean that we reject our initial hypothesis. Although the p-values for our predictors were low, I believe that they are significant enough to show that El Niño phases **may** be causing avalanche-prone conditions. There is scientific reasoning behind it; however, I believe our dataset choice and predictor choice are among many limitations that led to our lacking statistical evidence for the hypothesis.
 
 ## Limitations:
 
