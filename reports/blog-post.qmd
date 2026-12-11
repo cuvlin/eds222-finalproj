@@ -71,11 +71,27 @@ The pattern described above is called an El Niño phase, and is typically associ
 
 El Niño and La Niña phases are determined based on the sea surface temperature **anomaly** in the El Niño 3.4 region. This region lies about halfway across the equator in the Pacific. The sea surface temperature anomaly is the difference between the measured SST and its long-term averaged SST during that time of year. An El Niño phase is called when the SST anomaly in the Niño 3.4 region has been greater than 0.5 °C for more than three months. Inversely, a La Niña phase is called when the SST anomaly in the Niño 3.4 region is -0.5 °C or lower for more than three months. Intermittent phases may have positive or negative anomalies for years at a time, and still be labeled as an intermittent phase.
 
+#### Avalanche Formation:
+
+![Types of Avalanches (Courtesy of [avalanche.org](https://avalanche.org/avalanche-encyclopedia/avalanche/avalanche-problems/avalanche-problem-type/))](../output/avalanche.jpg)
+
+As you can see in the image, there are several different types of avalanches. This image does not even account for many other rare types of avalanches. However, even though there exists a seemingly never-ending list of avalanche types, the types of avalanches we care about can generally be classified into two categories: wet slab avalanches and dry slab avalanches.
+
+Wet slab avalanches tend to occur in warmer climates and early/late season conditions. When rain falls on to snowpack, it "drills" pores into the snow that allow it to penetrate deeply. When the temperatures are too high to re-freeze the rainwater, this water lubricates a weakness between snow layers, which may allow a slab of snowpack to detach and release when loaded by wind or a person. Even if the temperatures are cold enough for the rainwater to re-freeze, the expansion of water freezing may loosen a slab of snowpack and still allow for there to be an avalanche event when loaded. An example of a wet slab structure can be seen in the diagram above labeled as "wet slab".
+
+Dry slab avalanches tend to occur in very cold climates deep into the winter season. When atmospheric temperatures in a storm are very cold, snowflakes have the ability to form with large diameters. These conditions create the fluffy dreamlike snow that every skier/boarder dreams of lapping through. However, this type of snow has low density and creates unstable layers. When warmer storms dump denser snow on top of loose layers such as these, the risk of avalanche is very high. Loading a slab of snow with a weak layer underneath can cause a very dangerous, and possibly very big, avalanche. An example of a dry slab structure can be seen in the diagram above with any of the "persistent slab" labels.
+
+#### ENSO and Snowpack:
+
+Generally, more snowfall **does** increase the risk of an avalanche– new snow is required to create avalanche conditions. However, it is very clear that atmospheric conditions play a huge part in the formation of avalanche-prone snowpack. There is a common belief that El Niño phases of ENSO **will** bring more snow than La Niña phases. This is a very common misconception that is very important to highlight for this analysis. While El Niño phases cause more frequent storms, it doesn't necessarily mean they reach every mountain range. As a matter of fact, Mammoth's record-breaking snowfall year (2022-2023 season) was actually a strong La Niña.
+
 ## Question:
 
-> ### Is the amount of avalanche-related fatalities in America positively correlated with El Niño cycles of ENSO?
+> ### Do El Niño phases of ENSO create conditions that lead to more avalanche-related fatalities?
 
-As stated earlier, it is the general consensus that El Niño cycles of ENSO tend to bring more precipitation and snow to the Sierras and the Rockies. However, more snow doesn't always mean that the risk of avalanches is higher. We briefly mentioned the general aspects that influence avalanches, such as snowpack, moisture content, etc. It is extremely hard to get information on snow conditions like that because most of that data is gathered individually or via extremely local agencies. Therefore, to account for other factors in the avalanche process, we have to look at a few other variables that can account for avalanche influences.  
+As stated above, El Niño doesn't mean more snow, and more snow doesn't necessarily mean more avalanches. The atmospheric conditions of storms are very important. What that means for our analysis is that we are looking at the **direct** effect of ENSO on avalanche-related fatalities. We want to know if El Niño conditions are causing more avalanche-related fatalities, and not whether more snow is causing these incidents.
+
+We briefly mentioned the general aspects that influence avalanches, such as snowpack, moisture content, etc. It is extremely hard to get information on snow conditions like that because most of that data is gathered individually or via extremely local agencies. Therefore, to account for other factors in the avalanche process, we have to look at a few other variables that can account for avalanche influences.  
 
 Distinguishing between different regions is very important, because snow type and visitor frequency can both change how many avalanches occur. A state such as Colorado, which receives far more alpine activity compared to a state like New Mexico, may have more avalanche incidents that are not influenced by ENSO, which has a chance of throwing off our statistical model. Additionally, snow type and total snowfall vary from state to state, even from the same storms, so it is very important to account for that.
 
@@ -103,6 +119,7 @@ The following *Directed Acyclic Graph* depicts the relationship between all thes
 ![](../output/DAG.JPG)
 
 The following interactive plot will allow you to look at the spatial distribution of our avalanche data.
+
 ```{r}
 #| echo: false
 #| code-summary: "Show the code"
@@ -123,14 +140,12 @@ tm_shape(avy_sf) +
 
 ## Statistical Model Choice:
 
-Because we are trying to discover whether or not the ENSO phase has an effect on the total fatal avalanche incidents, we already know our predictor and response variables. Our response variable, as described above, is fatal incident counts. Our primary predictor is the ENSO phase, which, as we highlighted above, can be categorical or continuous. Our response variable can only take on positive integer values, and therefore, is most aptly described by a Poisson distribution. Because our response is described by a Poisson distribution, we must use a generalized linear model (GLM) in order to handle this non-normal outcome. The GLM allows us to analyze the relationship between the primary predictor and response variables, along with how the accessory variables play into that relationship. For this analysis, we will need to analyze the statistical significance of many of these variables. There are a lot of choices to make with regard to the variables we will include in the final model, and therefore we don't know exactly which ones we will keep just yet. However, we do know that our GLM will follow this pattern: 
-$$
+Because we are trying to discover whether or not the ENSO phase has an effect on the total fatal avalanche incidents, we already know our predictor and response variables. Our response variable, as described above, is fatal incident counts. Our primary predictor is the ENSO phase, which, as we highlighted above, can be categorical or continuous. Our response variable can only take on positive integer values, and therefore, is most aptly described by a Poisson distribution. Because our response is described by a Poisson distribution, we must use a generalized linear model (GLM) in order to handle this non-normal outcome. The GLM allows us to analyze the relationship between the primary predictor and response variables, along with how the accessory variables play into that relationship. For this analysis, we will need to analyze the statistical significance of many of these variables. There are a lot of choices to make with regard to the variables we will include in the final model, and therefore we don't know exactly which ones we will keep just yet. However, we do know that our GLM will follow this pattern: $$
 \begin{aligned}
 \text{Fatality Counts} &\sim \text{Poisson}(\lambda) \\
 \log(\lambda) &= \beta_0 + \beta_1 \text{Enso\_Phase} + \beta_2 x_2 + ... + \beta_n x_n
 \end{aligned}
-$$ 
-Each variable will have a corresponding $\beta$ value with it. That $\beta$ value is what will tell us the relationship between that variable and the overall model. Additionally, each beta value will come with a p-value to tell us if that variable's influence on the model is statistically significant.
+$$ Each variable will have a corresponding $\beta$ value with it. That $\beta$ value is what will tell us the relationship between that variable and the overall model. Additionally, each beta value will come with a p-value to tell us if that variable's influence on the model is statistically significant.
 
 ## Analysis
 
@@ -429,3 +444,5 @@ Rayner, N. A., Parker, D. E., Horton, E. B., Folland, C. K., Alexander, L. V., R
 Regional Climate Centers. (n.d.). *SC ACIS* \[Data set; daily snowfall for Lee Vining, CA; Aspen 1 SW, CO (USC00050372); and Taos, NM\]. Applied Climate Information System. Retrieved November 28, 2026, from <https://scacis.rcc-acis.org/>
 
 Winchester, S. (2025, March 27). *The mightiest U.S. ski states, in 3 charts*. The Storm Skiing Journal and Podcast. <https://www.stormskiing.com/p/the-mightiest-us-ski-states-in-3>
+
+https://avalanche.org/avalanche-encyclopedia/avalanche/avalanche-problems/avalanche-problem-type/ (avalanche image)
